@@ -75,6 +75,13 @@ def audit_scene(text: str) -> dict[str, bool]:
     return beats
 
 
+def character_budget_report(text: str, max_length: int = MAX_LENGTH) -> str:
+    """Report used and remaining characters in the one-line budget."""
+    used = len(text)
+    remaining = max_length - used
+    return f"({used}/{max_length} characters used, {remaining} remaining)"
+
+
 def main() -> None:
     """Validate the entry, write it to /output/entry.txt, and verify it."""
     entry = validate_entry(ENTRY)
@@ -89,7 +96,7 @@ def main() -> None:
         raise ValueError("Read-back content does not match the entry.")
 
     print(written)
-    print(f"({len(written)} characters)")
+    print(character_budget_report(written))
 
 
 if __name__ == "__main__":
